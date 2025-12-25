@@ -3,167 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Umfassender Guide zu Tango Argentino in Nordrhein-Westfalen. Finden Sie Tanzschulen, Milongas, Festivals und Events in NRW.">
-    <meta name="keywords" content="Tango, Tango Argentino, NRW, Nordrhein-Westfalen, Milonga, Tanzschule, Düsseldorf, Köln, Dortmund">
-    <title>Tango in NRW - Ihr Guide für Tango Argentino in Nordrhein-Westfalen</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Rotating Red Square - Three.js</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <nav>
-            <ul>
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="staedte/duesseldorf.html">Düsseldorf</a></li>
-                <li><a href="staedte/koeln.html">Köln</a></li>
-                <li><a href="staedte/ruhrgebiet.html">Ruhrgebiet</a></li>
-                <li><a href="staedte/weitere-staedte.html">Weitere Städte</a></li>
-                <li><a href="anfaenger.html">Anfänger-Guide</a></li>
-                <li><a href="veranstaltungen.html">Veranstaltungen</a></li>
-                <li><a href="ueber-tango.html">Über Tango</a></li>
-                <li><a href="ressourcen.html">Ressourcen</a></li>
-            </ul>
-        </nav>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Create scene
+        const scene = new THREE.Scene();
 
-        <header>
-            <h1>Tango in Nordrhein-Westfalen</h1>
-            <p class="subtitle">Ihr umfassender Guide für Tango Argentino in NRW</p>
-        </header>
+        // Create camera
+        const camera = new THREE.PerspectiveCamera(
+            75, // Field of view
+            window.innerWidth / window.innerHeight, // Aspect ratio
+            0.1, // Near clipping plane
+            1000 // Far clipping plane
+        );
+        camera.position.z = 5;
 
-        <div class="content">
-            <h2>Willkommen in der lebendigen Tango-Szene NRWs</h2>
-            <p>Nordrhein-Westfalen beheimatet eine der aktivsten Tango-Argentino-Szenen Deutschlands. Von den eleganten Milongas in Düsseldorf über die historischen Locations in Köln bis zu den gemütlichen Tango-Treffs im Ruhrgebiet - hier finden Tangueros und Tangueras ein vielfältiges Angebot für jeden Geschmack und jedes Niveau.</p>
+        // Create renderer
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
 
-            <p>Ob Sie gerade erst mit Tango beginnen möchten oder bereits fortgeschrittener Tänzer sind: Diese Website bietet Ihnen einen umfassenden Überblick über Tanzschulen, Milongas, Workshops, Festivals und die besondere Tango-Kultur in NRW.</p>
-        </div>
+        // Create a red square (using PlaneGeometry)
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        const material = new THREE.MeshBasicMaterial({
+            color: 0xff0000, // Red color
+            side: THREE.DoubleSide // Make it visible from both sides
+        });
+        const square = new THREE.Mesh(geometry, material);
+        scene.add(square);
 
-        <div class="content">
-            <h2>Tango-Hotspots in NRW</h2>
-            <p>Entdecken Sie die wichtigsten Tango-Städte in Nordrhein-Westfalen mit ihren einzigartigen Venues, Tanzschulen und Communities:</p>
+        // Animation function
+        function animate() {
+            requestAnimationFrame(animate);
 
-            <div class="city-grid">
-                <div class="city-card">
-                    <h3>Düsseldorf</h3>
-                    <p>Die Landeshauptstadt bietet mit dem tanzhaus nrw, Jupiter-Online und Tango Intimo erstklassige Adressen für Tango-Begeisterte. Regelmäßige Milongas und internationale Workshops machen Düsseldorf zu einem Tango-Zentrum am Rhein.</p>
-                    <a href="staedte/duesseldorf.html">Mehr erfahren →</a>
-                </div>
+            // Rotate the square
+            square.rotation.x += 0.01;
+            square.rotation.y += 0.01;
 
-                <div class="city-card">
-                    <h3>Köln</h3>
-                    <p>Von der einzigartigen Milonga im historischen Wasserturm bis zu Tango Colon und La Pista - Köln überzeugt mit charaktervollen Locations und einer sehr aktiven Community. Die Domstadt ist bekannt für ihre herzliche Tango-Atmosphäre.</p>
-                    <a href="staedte/koeln.html">Mehr erfahren →</a>
-                </div>
+            renderer.render(scene, camera);
+        }
 
-                <div class="city-card">
-                    <h3>Ruhrgebiet</h3>
-                    <p>Dortmund, Essen, Bochum und Wuppertal bilden das pulsierende Herz der Tango-Szene im Ruhrgebiet. Mit TANGOsencillo, Tango Emoción und dem Tangofestival Rhein-Ruhr bietet die Region ein dichtes Netzwerk an Tango-Möglichkeiten.</p>
-                    <a href="staedte/ruhrgebiet.html">Mehr erfahren →</a>
-                </div>
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
 
-                <div class="city-card">
-                    <h3>Bonn</h3>
-                    <p>Die ehemalige Bundeshauptstadt begeistert mit Tangobühne, tangolu und BonnTango. Die Bonner Szene ist bekannt für ihre familiäre Atmosphäre und qualitativ hochwertige Veranstaltungen.</p>
-                    <a href="staedte/weitere-staedte.html#bonn">Mehr erfahren →</a>
-                </div>
-
-                <div class="city-card">
-                    <h3>Münster</h3>
-                    <p>Mit dem renommierten Tango Festival Münster und etablierten Locations wie Tango El Beso hat Münster sich als wichtiger Tango-Standort in Westfalen etabliert. Die Universitätsstadt bietet eine junge, dynamische Tango-Community.</p>
-                    <a href="staedte/weitere-staedte.html#muenster">Mehr erfahren →</a>
-                </div>
-
-                <div class="city-card">
-                    <h3>Weitere Städte</h3>
-                    <p>Auch in Aachen, Bielefeld und anderen Städten NRWs gibt es aktive Tango-Communities mit regelmäßigen Kursen und Veranstaltungen.</p>
-                    <a href="staedte/weitere-staedte.html">Mehr erfahren →</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="content">
-            <h2>Aktuelle Highlights</h2>
-
-            <div class="event-card">
-                <div class="event-title">Tangofestival Rhein-Ruhr</div>
-                <div class="event-location">Witten, Ruhrgebiet</div>
-                <p>Das erste große Tango-Festival im Ruhrgebiet mit 2 Tanzflächen (Traditional & Neo), Live-Musik, internationalen Workshops und einem umfangreichen Rahmenprogramm.</p>
-            </div>
-
-            <div class="event-card">
-                <div class="event-title">Tango Festival Münster</div>
-                <div class="event-location">Münster</div>
-                <p>Etabliertes Festival mit European Tango Championship, das Tänzer aus ganz Europa anzieht. Workshops, Shows und nächtliche Milongas.</p>
-            </div>
-
-            <div class="event-card">
-                <div class="event-title">Regelmäßige Milongas</div>
-                <div class="event-location">Überall in NRW</div>
-                <p>Wöchentliche und monatliche Milongas in allen größeren Städten - von traditionell bis neo-tango, von intim bis festlich.</p>
-            </div>
-        </div>
-
-        <div class="info-box">
-            <h3>Neu beim Tango? Perfekt!</h3>
-            <p>Sie haben noch nie Tango getanzt? Kein Problem! Die Tango-Community in NRW heißt Anfänger herzlich willkommen. Die meisten Tanzschulen bieten spezielle Schnupperkurse und Anfängerkurse an, für die Sie keinerlei Vorkenntnisse benötigen.</p>
-            <ul>
-                <li><strong>Kein Tanzpartner nötig:</strong> In den meisten Kursen wird gewechselt</li>
-                <li><strong>Keine Altersgrenze:</strong> Von 18 bis 80+ ist jeder willkommen</li>
-                <li><strong>Keine speziellen Schuhe:</strong> Am Anfang reichen normale Schuhe mit glatter Sohle</li>
-                <li><strong>Kostenlose Schnupperstunden:</strong> Viele Schulen bieten Probetermine an</li>
-            </ul>
-            <a href="anfaenger.html" class="btn">Zum Anfänger-Guide →</a>
-        </div>
-
-        <div class="content">
-            <h2>Was macht Tango Argentino besonders?</h2>
-            <p>Tango Argentino unterscheidet sich deutlich vom Standardtango und hat einzigartige Charakteristika:</p>
-
-            <div class="venue">
-                <h4>Improvisation statt Choreographie</h4>
-                <p class="venue-info">Jeder Tanz ist einzigartig. Der Leader führt spontan, die Followerin interpretiert die Führung - ein echter Dialog zu zweit.</p>
-            </div>
-
-            <div class="venue">
-                <h4>Die Umarmung (Abrazo)</h4>
-                <p class="venue-info">Die enge Verbindung in der Umarmung ermöglicht feinste Kommunikation und schafft die besondere Intimität des Tangos.</p>
-            </div>
-
-            <div class="venue">
-                <h4>Emotionale Tiefe</h4>
-                <p class="venue-info">Tango drückt das ganze Spektrum menschlicher Emotionen aus - von Melancholie über Leidenschaft bis zu purer Lebensfreude.</p>
-            </div>
-
-            <div class="venue">
-                <h4>Musikalität</h4>
-                <p class="venue-info">Die traditionelle Tango-Musik mit Bandoneon, Geige und Klavier bietet unendliche Interpretationsmöglichkeiten. Tänzer lernen, die Musik nicht nur zu hören, sondern zu verkörpern.</p>
-            </div>
-
-            <a href="ueber-tango.html" class="btn">Mehr über Tango erfahren →</a>
-        </div>
-
-        <div class="content">
-            <h2>Die Tango-Community in NRW</h2>
-            <p>Was die Tango-Szene in NRW besonders macht, ist ihre Vielfalt und Offenheit:</p>
-
-            <ul>
-                <li><strong>International:</strong> Menschen aus aller Welt treffen sich beim Tango in NRW</li>
-                <li><strong>Generationsübergreifend:</strong> Von Studenten bis zu Rentnern tanzen alle miteinander</li>
-                <li><strong>Respektvoll:</strong> Die Tango-Etikette schafft einen respektvollen Rahmen</li>
-                <li><strong>Leidenschaftlich:</strong> Die Begeisterung für Tango verbindet die Community</li>
-                <li><strong>Vernetzt:</strong> Tänzer aus verschiedenen Städten besuchen sich gegenseitig</li>
-                <li><strong>Lebendig:</strong> Ständig neue Workshops, Veranstaltungen und Begegnungen</li>
-            </ul>
-        </div>
-
-        <div class="tip-box">
-            <h3>💡 Tipp: Veranstaltungskalender nutzen</h3>
-            <p>Die Tango-Szene lebt von aktuellen Informationen. Auf unserer <a href="veranstaltungen.html">Veranstaltungsseite</a> finden Sie Links zu den wichtigsten Tango-Kalendern für NRW. Viele Veranstalter nutzen auch Facebook-Gruppen und Newsletter, um über aktuelle Events zu informieren.</p>
-        </div>
-
-        <footer>
-            <p>&copy; 2024-2025 Tango in NRW | Ihr umfassender Guide für Tango Argentino in Nordrhein-Westfalen</p>
-            <p style="margin-top: 1rem; font-size: 0.9rem;">Diese Website dient als Informationsplattform für Tango-Interessierte in NRW. Für aktuelle Termine, Preise und Kontaktdaten besuchen Sie bitte die jeweiligen Websites der Veranstalter und Tanzschulen.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Die Informationen wurden sorgfältig recherchiert. Für die Richtigkeit und Aktualität können wir jedoch keine Gewähr übernehmen.</p>
-        </footer>
-    </div>
+        // Start animation
+        animate();
+    </script>
 </body>
 </html>
